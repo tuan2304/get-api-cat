@@ -1,0 +1,20 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Đăng nhập</h2>
+
+
+    @if (isLoading$ | async) {
+      <div class="spinner-container">
+        <mat-spinner></mat-spinner>
+      </div>
+    }
+    <button class="google-btn" (click)="loginWithGoogle()">
+      Login Google
+    </button>
+
+    <button class="google-btn" (click)="logout()">
+      Logout với Google
+    </button>
+  </div>
+
+</div>

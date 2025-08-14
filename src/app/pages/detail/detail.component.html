@@ -1,0 +1,21 @@
+@if (isLoading$ | async) {
+  <div class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+} @else {
+  @if (cat$ | async; as cat) {
+    <div class="cat-card" [routerLink]="['/home']">
+
+      <div class="cat-card-header">
+        Chân dung mèo
+      </div>
+
+
+      <div class="cat-card-main">
+        <div class="image-frame">
+          <img [src]="cat.url" alt="Mèo" />
+        </div>
+      </div>
+    </div>
+  }
+}
