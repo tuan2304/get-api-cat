@@ -1,50 +1,19 @@
-.loading-spinner {
+.example-card {
+  max-width: 400px;
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.dev/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+
+.container{
   display: flex;
+  flex-wrap: wrap;
+  gap : 1rem;
   justify-content: center;
-  align-items: center;
-  height: 300px;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 16px;
-  padding: 16px;
-}
-
-.category-card {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s;
-  cursor: pointer;
-}
-
-.category-card:hover {
-  transform: translateY(-5px);
-}
-
-.image-wrapper {
-  width: 100%;
-  padding-top: 100%; /* tạo tỉ lệ vuông 1:1 */
-  position: relative;
-}
-
-.image-wrapper img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-bottom: 1px solid #eee;
-}
-
-.info {
-  padding: 8px;
-  text-align: center;
-  font-size: 14px;
+  img{
+    max-height: 400px;
+    object-fit: contain;
+  }
 }

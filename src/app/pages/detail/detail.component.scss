@@ -1,57 +1,42 @@
-.loading-spinner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 300px;
+.example-card {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  mat-card-header {
+    margin-bottom: 12px;
+  }
+
+  mat-card-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  mat-card-subtitle {
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  img {
+    max-height: 300px;
+    object-fit: contain;
+    margin: 12px auto;
+    border-radius: 8px;
+  }
+
+  mat-card-content {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  mat-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+  }
 }
 
-
-.cat-card {
-  width: 300px;
-  margin: 40px auto;
-  background-color: #fff;
-  border-radius: 20px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-  overflow: hidden;
-  text-align: center;
-  font-family: 'Segoe UI', sans-serif;
-  cursor: pointer;
-}
-
-
-.cat-card-header {
-  background-color: #f0c040;
-  color: #333;
-  font-weight: bold;
-  font-size: 20px;
-  padding: 12px 0;
-  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
-}
-
-
-.cat-card-main {
-  padding: 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-
-.image-frame {
-  width: 100%;
-  height: 100%;
-  border: 6px solid #ccc;
-  border-radius: 10px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-  background-color: #fff;
-}
-
-.image-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}

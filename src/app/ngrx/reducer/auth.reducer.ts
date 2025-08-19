@@ -1,5 +1,5 @@
-import {createReducer, on} from '@ngrx/store';
 import {AuthState} from '../state/auth.state';
+import {createReducer, on} from '@ngrx/store';
 import * as AuthActions from '../actions/auth.actions';
 
 export const initialState: AuthState = {

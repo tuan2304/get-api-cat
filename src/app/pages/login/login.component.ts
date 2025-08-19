@@ -3,7 +3,6 @@ import * as AuthAction from '../../ngrx/actions/auth.actions';
 import {Observable, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {AuthState} from '../../ngrx/state/auth.state';
-import { Router } from '@angular/router';
 import {AsyncPipe} from '@angular/common';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
@@ -24,7 +23,6 @@ export class LoginComponent implements OnInit , OnDestroy {
   subscriptions$: Subscription[] = [];
 
   constructor(
-    private router: Router,
     private store: Store<{
       auth: AuthState;
     }>
@@ -39,7 +37,6 @@ export class LoginComponent implements OnInit , OnDestroy {
       this.currentUser$.subscribe((user) => {
         if (user) {
           console.log('Current User:', user);
-          this.router.navigate(['/home']);
         }
       }),
       this.idToken$.subscribe((idToken: string) => {
@@ -53,7 +50,6 @@ export class LoginComponent implements OnInit , OnDestroy {
   }
 
   loginWithGoogle() {
-
     this.store.dispatch(AuthAction.login());
   }
 

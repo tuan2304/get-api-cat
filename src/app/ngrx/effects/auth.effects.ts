@@ -1,8 +1,9 @@
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {inject} from '@angular/core';
 import {AuthService} from '../../service/auth/auth.service';
-import {catchError, from, map, of, switchMap} from 'rxjs';
 import * as AuthActions from '../actions/auth.actions';
+import {catchError, from, map, of, switchMap} from 'rxjs';
+
 
 export const authEffects =  createEffect(
   (actions$ = inject(Actions), authService =inject(AuthService)) =>{

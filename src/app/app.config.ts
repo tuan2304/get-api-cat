@@ -5,9 +5,9 @@ import { routes } from './app.routes';
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import {provideHttpClient} from '@angular/common/http';
-import {catReducer} from './ngrx/reducer/cat.reducer';
+import {productReducer} from './ngrx/reducer/product.reducer';
 import {authReducer} from './ngrx/reducer/auth.reducer';
-import * as CatEffects from './ngrx/effects/cat.effects';
+import * as productEffects from './ngrx/effects/product.effects';
 import * as AuthEffects from './ngrx/effects/auth.effects';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth';
@@ -19,12 +19,12 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideStore(
       {
-       cats : catReducer,
+        product: productReducer,
         auth: authReducer
       }
     ),
     provideEffects(
-      CatEffects,
+      productEffects,
       AuthEffects
     ),
     provideHttpClient(),

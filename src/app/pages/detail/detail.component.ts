@@ -1,52 +1,89 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Observable, Subscription} from 'rxjs';
-import {CatModel} from '../../models/cat.model';
-import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ActivatedRoute} from '@angular/router';
 import {Store} from '@ngrx/store';
-import {CatState} from '../../ngrx/state/cat.state';
-import * as CatActions from '../../ngrx/actions/cat.actions';
+
+import {Observable, Subscription} from 'rxjs';
+
+
 import {AsyncPipe} from '@angular/common';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
-
+import {
+  MatCard, MatCardActions,
+  MatCardContent,
+  MatCardHeader,
+  MatCardImage,
+  MatCardSubtitle,
+  MatCardTitle
+} from '@angular/material/card';
+import {MatButton} from '@angular/material/button';
+import {ProductState} from '../../ngrx/state/product.state';
+import {ProductModel} from '../../models/product.model';
+import * as ProductActions from '../../ngrx/actions/product.actions';
+import {AuthState} from '../../ngrx/state/auth.state';
 @Component({
   selector: 'app-detail',
   imports: [
     AsyncPipe,
     MatProgressSpinnerModule,
-    RouterLink
+    MatCardContent,
+    MatCardImage,
+    MatCardSubtitle,
+    MatCardTitle,
+    MatCard,
+    MatCardHeader,
+    MatCardActions,
+    MatButton,
   ],
   templateUrl: './detail.component.html',
   styleUrl: './detail.component.scss'
 })
-export class DetailComponent implements OnInit ,OnDestroy {
-  subscriptions$: Subscription [] = [];
-  cat$!: Observable<CatModel>;
-  isLoading$: Observable<boolean>;
+export class DetailComponent implements OnInit, OnDestroy {
+
+
+
+  subscriptions: Subscription[] = [];
+  productDetail$ !: Observable<ProductModel>;
+  idToken$ !: Observable<string>;
+  idToken!: string;
+  productId: string = '';
 
   constructor(
-    private activatedRouter: ActivatedRoute,
+    private activatedRoute : ActivatedRoute,
     private store: Store<{
-      cats: CatState
+      product: ProductState
+      auth: AuthState
     }>
+
   ) {
-    this.isLoading$ = this.store.select('cats', 'isloading');
-    this.cat$ = this.store.select('cats', 'catsDetail');
-    this.getDetailCat();
+    let {id} = this.activatedRoute.snapshot.params;
+    this.productId = id;
+    this.productDetail$ = this.store.select('product', 'productDetail');
+    this.idToken$ = this.store.select('auth', 'idToken');
+
+    // this.store.dispatch(CharacterActions.getCharacterById({id: id}))
   }
-  getDetailCat() {
-    let {id} = this.activatedRouter.snapshot.params;
-    this.store.dispatch(CatActions.getCatDetail({id}));
-  }
+
   ngOnInit() {
-    this.subscriptions$.push(
-      this.cat$.subscribe((cats: CatModel) => {
-        console.log(cats);
+    this.subscriptions.push(
+
+      this.productDetail$.subscribe((product:ProductModel) =>{
+        if(product.id){
+          console.log(product);
+        }
+      }),
+      this.idToken$.subscribe((idToken:string) =>{
+        if (idToken){
+          this.idToken = idToken;
+          this.store.dispatch(ProductActions.getProductDetail({productId:this.productId,idToken:this.idToken }))
+        }
+
       })
-    );
+    )
   }
+
   ngOnDestroy() {
-    this.subscriptions$.forEach((subscription: Subscription) => {
-      subscription.unsubscribe();
-    });
+    this.subscriptions.forEach(subscription => subscription.unsubscribe());
   }
+
+
 }
